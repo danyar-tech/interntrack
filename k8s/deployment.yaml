@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: interntrack
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: interntrack
+  template:
+    metadata:
+      labels:
+        app: interntrack
+    spec:
+      containers:
+        - name: interntrack
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent   # use the local image
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: interntrack-secrets # made from .env, never saved in Git
+          readinessProbe:
+            httpGet:
+              path: /login
+              port: 5000

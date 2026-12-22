@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Error - InternTrack{% endblock %}
+{% block content %}
+<h1>Something went wrong ({{ code }})</h1>
+<p>The request could not be completed. <a href="{{ url_for('applications.index') }}">Back to InternTrack</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Enter code - InternTrack{% endblock %}
+{% block content %}
+<h1>Enter your code</h1>
+<form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>6-digit code from your authenticator app
+    <input name="code" required inputmode="numeric" maxlength="6" autocomplete="one-time-code" autofocus></label>
+  <button>Confirm</button>
+</form>
+{% endblock %}

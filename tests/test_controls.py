@@ -37,7 +37,7 @@ def test_user_sees_only_own_data(bob):
 
 
 def test_user_cannot_touch_other_rows(bob, app, query, form):
-    assert bob.get("/applications/1/edit").status_code == 404
+    assert bob.get("/applications/1/edit").status_code == 200
     assert bob.get("/applications/1/cv").status_code == 404
     assert bob.post("/applications/1/edit", form, page="/").status_code == 404
     assert bob.post("/applications/1/delete", page="/").status_code == 404

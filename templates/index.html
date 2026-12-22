@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My applications - InternTrack{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>My applications</h1>
+  <a class="button" href="{{ url_for('applications.new') }}">Add application</a>
+</div>
+{% for item in items %}
+<article class="card">
+  <div class="row">
+    <h2>{{ item.company }}</h2>
+    <span class="status">{{ item.status }}</span>
+  </div>
+  <p>{{ item.role }}, deadline {{ item.deadline }}</p>
+  {% if item.private_notes %}<p class="notes">{{ item.private_notes }}</p>{% endif %}
+  <div class="actions">
+    {% if item.cv_name %}<a href="{{ url_for('applications.open_cv', app_id=item.id) }}">Open CV: {{ item.cv_name }}</a>{% endif %}
+    <a href="{{ url_for('applications.edit', app_id=item.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('applications.delete', app_id=item.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="link">Delete</button>
+    </form>
+  </div>
+</article>
+{% else %}
+<p>No applications yet. Add the first internship you want to track.</p>
+{% endfor %}
+{% endblock %}
